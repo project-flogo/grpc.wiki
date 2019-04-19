@@ -6,13 +6,13 @@ The results of the test can be seen below:
 
 ### Results:
 
-| Test Duration(Sec)  | Total Messages Transferred |Total Bytes Transferred | Transactions/Sec | Bytes/Sec | Average Response Time(Ns) |
+| Test Duration(Sec)  | Total Messages Transferred |Total MegaBytes(MB) Transferred | Transactions/Sec | Bytes/Sec | Average Response Time(Ns) |
 | ------------- | ------------- |------------- | ------------- | ------------- |------------- |
-| 1800  | 117732940  | 3767454080  |    65,407  |  2093K | 8188692 |
-| 1800  | 117750866  | 3768027712  |	65,417  |  2093K | 8140357 |
-| 1800  | 117695536  | 3766257152  |	65,386  |  2092K | 8368201 |
-| 1800  | 117736920  | 3767581440  |    65,409	|  2093K | 8282428 |
-| 1800  | 117817030  | 3770144960  |    65,454  |  2095K | 7815134 |
+| 1800  | 11,77,32,940  | 3767  |    65,407  |  2093K | 8188692 |
+| 1800  | 11,77,50,866  | 3768  |	65,417  |  2093K | 8140357 |
+| 1800  | 11,76,95,536  | 3766  |	65,386  |  2092K | 8368201 |
+| 1800  | 11,77,36,920  | 3768  |    65,409	|  2093K | 8282428 |
+| 1800  | 11,78,17,030  | 3770  |    65,454  |  2095K | 7815134 |
 
 _The EC2 instance used is t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Skylake P-8175, 4 GiB memory, EBS only)._
 
