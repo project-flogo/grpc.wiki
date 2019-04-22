@@ -1,8 +1,6 @@
 # gRPC to gRPC- Bidirectional Streaming
 
-This page shows the performance report of the gRPC-to-gRPC Microgateway based on the [Grpc-Bidirectional Streaming](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) example. A Client , gateway and Simple echo server are used for the test. All running in the same machine. The test is carried out in Amazon EC2 Instance.
-
-The results of the test can be seen below:
+Objective of this performance testing is to observe how well flogo-microgateway proxies a gRPC request using a general purpose VM. The results while running the Microgateway in EC2 instance are given below:
 
 ### Results:
 
@@ -30,8 +28,10 @@ Around 79% of CPU is utilized during the test.
 ### Setup:
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/examples/api/grpc-to-grpc/setup.png)
 
-The test has a gRPC server, Gateway and gRPC Client. 1000 Client connections are used for the above test. Each client hits the gRPC Bulkusers method and sends a message to the server through gateway(Client->Gateway->Server). The back-end is a simple echo server which receives the message and then sends the message to the client (Server->Gateway→Client). Thus the messages are sent from client to server and server to client through gateway. The Streaming is Bidirectional and the Messages sent and received from the client are same. 
+Test set up consist of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) running on single EC2 instance.
+* Test-Runner -> It is a go based application which simulates 1000 gRPC clients & captures required statistics.
+* Gateway -> Its a [Grpc-Bidirectional Streaming Example](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) based microgateway
+* gRPC-Echo-Server ->The light weight echo gRPC Server which reads message object from incoming stream and writes the same on to outgoing stream.
 
-The [Grpc-Bidirectional Streaming Example](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) is modified to capture the Average Response Time and Messages transferred through Microgateway.
-Each Message is sent from Client->Gateway->Server and again the same is sent back from Server->Gateway->Client. The Timestamp when the message is sent and the timestamp after the travel i.e, when it reaches the Client is recorded.The difference between the Timestamp gives the Response time of that Message.The same is calculated for all data and the Average response time is published.
-Also the Number of Messages sent from and received to the client are determined and published as total number of messages transferred.
+During the test, Test-Runner application instantiates 1000 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with microgateway (acts as proxy for gRPC-Echo-Server). And then starts sending & receiving messages simultaniously with 30ms wait time between 2 consecutive message sends. Message payload holds origin timestamp, which will be used by Test-Runner to calculate round trip time when it reaches back to the Client (message path: Client -> Microgateway -> Echo Server -> Gateway -> Client)
+test-runner application captures all messages with time stamps and calculates average round trip time (also referred as response time)
