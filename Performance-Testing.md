@@ -14,7 +14,7 @@ Following are the key performance metrics captured, when 1000 concurent gRPC cli
 | 1800  | 11,77,36,920  | 3768  |    65,409	|  2093K | 8282428 |
 | 1800  | 11,78,17,030  | 3770  |    65,454  |  2095K | 7815134 |
 
-Here MB represented in Decimal standard i.e. 1MB = 10^6 Bytes.
+Here MB represented in Decimal standard i.e. 1MB = 10^6 bytes.
 
 _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Skylake P-8175, 4 GiB memory, EBS only)._
 
@@ -34,6 +34,6 @@ Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) run
 * Gateway -> It's a [Grpc-Bidirectional Streaming Example](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) based microgateway
 * gRPC-Echo-Server ->The light weight gRPC Echo Server which reads message object from incoming stream and writes the same on to outgoing stream.
 
-During the test, Test-Runner application instantiates 1000 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with microgateway (acts as proxy for gRPC-Echo-Server). And then starts sending & receiving messages simultaneously with 30ms wait time between 2 consecutive message sends. Message payload holds the origin timestamp and its size is 32 Bytes. The message payload timestamp will be used by Test-Runner to calculate round trip time when it reaches back to the Client (message path: Client -> Microgateway -> Echo Server -> Gateway -> Client).
+During the test, Test-Runner application instantiates 1000 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with microgateway (acts as proxy for gRPC-Echo-Server). And then starts sending & receiving messages simultaneously with 30ms wait time between 2 consecutive message sends. Message payload holds the origin timestamp and its size is 32 bytes. The message payload timestamp will be used by Test-Runner to calculate round trip time when it reaches back to the Client (message path: Client -> Microgateway -> Echo Server -> Gateway -> Client).
 Test-runner application captures all messages with time stamps and calculates average round trip time (also referred as response time).
 Around 79% of CPU is utilized during the test.
