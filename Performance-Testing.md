@@ -1,4 +1,4 @@
-# gRPC to gRPC- Bidirectional Streaming
+# gRPC to gRPC - Bidirectional streaming
 
 Objective of this performance testing is to observe how well flogo-microgateway proxies a gRPC request using a general purpose VM. The results captured while running the Microgateway in EC2 instance are given below:
 
