@@ -1,10 +1,12 @@
 # gRPC to gRPC - Bidirectional streaming
 
-Objective of this performance testing is to observe how well flogo-microgateway proxies a gRPC request using a general purpose VM. The results captured while running the Microgateway in EC2 instance are given below:
+Objective of this performance testing is to observe how well flogo-microgateway proxies a gRPC endpoint using a general purpose VM.
+
+Following are the key performance metrics captured, when 1000 concurent gRPC clients stream messages (send & receive from gRPC echo server) through flogo-microgateway running in a EC2 instance:
 
 ### Results:
 
-| Test Duration(Sec)  | Total Messages Transferred |Total MegaBytes(MB) Transferred | Transactions/Sec | Bytes/Sec | Average Response Time(ns) |
+| Test Duration(Sec)  | Messages Transferred | MegaBytes(MB) Transferred | Transactions/Sec | Bytes/Sec | Average Response Time(ns) |
 | ------------- | ------------- |------------- | ------------- | ------------- |------------- |
 | 1800  | 11,77,32,940  | 3767  |    65,407  |  2093K | 8188692 |
 | 1800  | 11,77,50,866  | 3768  |	65,417  |  2093K | 8140357 |
@@ -12,17 +14,17 @@ Objective of this performance testing is to observe how well flogo-microgateway 
 | 1800  | 11,77,36,920  | 3768  |    65,409	|  2093K | 8282428 |
 | 1800  | 11,78,17,030  | 3770  |    65,454  |  2095K | 7815134 |
 
-Here MB is in Decimal Standard,which means 1MB = 10^6 Bytes.
+Here MB represented in Decimal standard i.e. 1MB = 10^6 Bytes.
 
-_The EC2 instance used is t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Skylake P-8175, 4 GiB memory, EBS only)._
+_EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Skylake P-8175, 4 GiB memory, EBS only)._
 
 
 * **Test Duration:** Total test time in Seconds.
-* **Total Messages Transferred:** Total number of messages transferred through Gateway.
-* **Total Bytes Transferred:** Total number of bytes transferred through Gateway.
+* **Messages Transferred:** Total number of messages transferred through Gateway.
+* **Bytes Transferred:** Total number of bytes transferred through Gateway.
 * **Messages/Sec:** Total number of messages transferred per second through gateway.
 * **Bytes/Sec:** Total number of bytes transferred per second through Gateway. 
-* **Average Response Time(ns):** The average response time taken for a message to travel from Client->Gateway->Server->Gateway→Client. The time is calculated in Nanosecond.
+* **Average Response Time(ns):** Average of message `round trip` times. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
 
 ### Setup:
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/examples/api/grpc-to-grpc/setup.png)
