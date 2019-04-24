@@ -27,7 +27,7 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 * **Average Response Time(ns):** Average of message `round trip` times. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
 
 ### Setup:
-![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/examples/api/grpc-to-grpc/setup.png)
+![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/setup.png)
 
 Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) running on a single EC2 instance.
 * Test-Runner -> It is a go based application which simulates 1000 gRPC clients & captures required statistics.
