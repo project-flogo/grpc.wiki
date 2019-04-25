@@ -28,7 +28,7 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 
 
 ### Memory and CPU Utilization Graph:
-<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/Graph.png" width="1626" height="484">
+<img src="https://raw.githubusercontent.com/project-flogo/grpc/chore-grpc-performance-report/docs/Graph.png" width="1626" height="484">
 
 The test starts from the 2nd Minute and ends in the 32nd Minute.The total test duration is 30 Minutes.
 
