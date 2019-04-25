@@ -26,6 +26,12 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 * **Bytes/Sec:** Total number of bytes transferred per second through Gateway. 
 * **Average Response Time(ns):** Average of message `round trip` times. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
 
+
+### Memory and CPU Utilization Graph:
+![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/Graph.png)
+
+The test starts from the 2nd Minute and ends in the 32nd Minute.The total test duration is 30 Minutes.
+
 ### Setup:
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/setup.png)
 
@@ -36,4 +42,3 @@ Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) run
 
 During the test, Test-Runner application instantiates 1000 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with microgateway (acts as proxy for gRPC-Echo-Server). And then starts sending & receiving messages simultaneously with 30ms wait time between 2 consecutive message sends. Message payload holds the origin timestamp and its size is 32 bytes. The message payload timestamp will be used by Test-Runner to calculate round trip time when it reaches back to the Client (message path: Client -> Microgateway -> Echo Server -> Gateway -> Client).
 Test-runner application captures all messages with time stamps and calculates average round trip time (also referred as response time).
-Around 79% of CPU is utilized during the test.
