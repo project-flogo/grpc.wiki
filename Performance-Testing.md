@@ -16,41 +16,41 @@ Following are the key performance metrics captured, when 1000 concurent gRPC cli
 </tr>
 <tr>
 <td style="width: 127.75px;"><strong>Messages Processed/Sec</strong></td>
-<td style="width: 127.75px;"><strong>Bytes Processed/Sec</strong></td>
+<td style="width: 127.75px;"><strong>Kilo Bytes Processed/Sec</strong></td>
 </tr>
 <tr>
 <td style="width: 127.75px;">1</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,847</td>
-<td style="width: 127.75px;">2107K</td>
+<td style="width: 127.75px;">2107</td>
 <td style="width: 127.75px;">54,13,402</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">2</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,829</td>
-<td style="width: 127.75px;">2107K</td>
+<td style="width: 127.75px;">2107</td>
 <td style="width: 127.75px;">53,34,842</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">3</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,820</td>
-<td style="width: 127.75px;">2106K</td>
+<td style="width: 127.75px;">2106</td>
 <td style="width: 127.75px;">53,53,679</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">4</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,780</td>
-<td style="width: 127.75px;">2105K</td>
+<td style="width: 127.75px;">2105</td>
 <td style="width: 127.75px;">54,47,949</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">5</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,808</td>
-<td style="width: 127.75px;">2106K</td>
+<td style="width: 127.75px;">2106</td>
 <td style="width: 127.75px;">54,31,624</td>
 </tr>
 </tbody>
@@ -61,9 +61,9 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 
 
 * **Test Duration:** Total test time in Seconds.
-* **Messages Processed/Sec:** Number of messages(Upstream + Downstream) transferred per second through gateway.
-* **Bytes Processed/Sec:** Messages Processed/Sec * Message Size
-* **Average Response Time(ns):** Average of message `round trip` times. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
+ * **Throughput (Messages Processed/Sec):** Number of messages(Upstream + Downstream) transferred per second through the gateway.
+ * **Throughput (Kilo Bytes Processed/Sec):** Number of bytes(Upstream + Downstream) transferred per second through the gateway in Kilo values.
+* **Average Response Time(ns):** Average of message `round trip` time. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
 
 
 ### Memory and CPU Utilization Graph:
