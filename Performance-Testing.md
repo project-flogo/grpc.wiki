@@ -6,24 +6,63 @@ Following are the key performance metrics captured, when 1000 concurent gRPC cli
 
 ### Results:
 
-| Test Duration(Sec)  | Messages Transferred | MegaBytes(MB) Transferred | Transactions/Sec | Bytes/Sec | Average Response Time(ns) |
-| ------------- | ------------- |------------- | ------------- | ------------- |------------- |
-| 1800  | 11,77,32,940  | 3767  |    65,407  |  2093K | 8188692 |
-| 1800  | 11,77,50,866  | 3768  |	65,417  |  2093K | 8140357 |
-| 1800  | 11,76,95,536  | 3766  |	65,386  |  2092K | 8368201 |
-| 1800  | 11,77,36,920  | 3768  |    65,409	|  2093K | 8282428 |
-| 1800  | 11,78,17,030  | 3770  |    65,454  |  2095K | 7815134 |
-
-Here MB represented in Decimal standard i.e. 1MB = 10^6 bytes.
+<table style="height: 223px;" width="512">
+<tbody>
+<tr>
+<td style="width: 127.75px;" rowspan="2"><strong>Sample No.</strong></td>
+<td style="width: 127.75px;" rowspan="2"><strong>Test Duration(Sec)</strong></td>
+<td style="width: 127.75px;" colspan="2"><strong>Throughput</strong></td>
+<td style="width: 127.75px;" rowspan="2"><strong>Average Response Time(ns)</strong></td>
+</tr>
+<tr>
+<td style="width: 127.75px;"><strong>Messages Processed/Sec</strong></td>
+<td style="width: 127.75px;"><strong>Bytes Processed/Sec</strong></td>
+</tr>
+<tr>
+<td style="width: 127.75px;">1</td>
+<td style="width: 127.75px;">1800</td>
+<td style="width: 127.75px;">65,847</td>
+<td style="width: 127.75px;">2107K</td>
+<td style="width: 127.75px;">54,13,402</td>
+</tr>
+<tr>
+<td style="width: 127.75px;">2</td>
+<td style="width: 127.75px;">1800</td>
+<td style="width: 127.75px;">65,829</td>
+<td style="width: 127.75px;">2107K</td>
+<td style="width: 127.75px;">53,34,842</td>
+</tr>
+<tr>
+<td style="width: 127.75px;">3</td>
+<td style="width: 127.75px;">1800</td>
+<td style="width: 127.75px;">65,820</td>
+<td style="width: 127.75px;">2106K</td>
+<td style="width: 127.75px;">53,53,679</td>
+</tr>
+<tr>
+<td style="width: 127.75px;">4</td>
+<td style="width: 127.75px;">1800</td>
+<td style="width: 127.75px;">65,780</td>
+<td style="width: 127.75px;">2105K</td>
+<td style="width: 127.75px;">54,47,949</td>
+</tr>
+<tr>
+<td style="width: 127.75px;">5</td>
+<td style="width: 127.75px;">1800</td>
+<td style="width: 127.75px;">65,808</td>
+<td style="width: 127.75px;">2106K</td>
+<td style="width: 127.75px;">54,31,624</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
 
 _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Skylake P-8175, 4 GiB memory, EBS only)._
 
 
 * **Test Duration:** Total test time in Seconds.
-* **Messages Transferred:** Total number of messages transferred through Gateway.
-* **Bytes Transferred:** Total number of bytes transferred through Gateway.
-* **Messages/Sec:** Total number of messages transferred per second through gateway.
-* **Bytes/Sec:** Total number of bytes transferred per second through Gateway. 
+* **Messages Processed/Sec:** Number of messages(Upstream + Downstream) transferred per second through gateway.
+* **Bytes Processed/Sec:** Messages Processed/Sec * Message Size
 * **Average Response Time(ns):** Average of message `round trip` times. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
 
 
@@ -32,10 +71,12 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 <img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/Graph.png" width="1400" height="300" />
 The test starts from the 2nd Minute and ends in the 32nd Minute.The total test duration is 30 Minutes.
 
+An average of 50% of CPU is utilized. The memory utilization is around 4%. 
+
 ### Setup:
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/setup.png)
 
-Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) running on a single EC2 instance.
+Test set up consists of 3 programs (Test-Runner and gRPC-Echo-Server running in EC2 Instance 1 and the Gateway running in EC2 instance 2)
 * Test-Runner -> It is a go based application which simulates 1000 gRPC clients & captures required statistics.
 * Gateway -> It's a [Grpc-Bidirectional Streaming Example](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) based microgateway
 * gRPC-Echo-Server ->The light weight gRPC Echo Server which reads message object from incoming stream and writes the same on to outgoing stream.
