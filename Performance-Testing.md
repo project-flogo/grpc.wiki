@@ -12,7 +12,7 @@ Following are the key performance metrics captured, when 1000 concurent gRPC cli
 <td style="width: 127.75px;" rowspan="2"><strong>Sample No.</strong></td>
 <td style="width: 127.75px;" rowspan="2"><strong>Test Duration(Sec)</strong></td>
 <td style="width: 127.75px;" colspan="2"><strong>Throughput</strong></td>
-<td style="width: 127.75px;" rowspan="2"><strong>Average Response Time(ns)</strong></td>
+<td style="width: 127.75px;" rowspan="2"><strong>Average Response Time(ms)</strong></td>
 </tr>
 <tr>
 <td style="width: 127.75px;"><strong>Messages Processed/Sec</strong></td>
@@ -23,35 +23,35 @@ Following are the key performance metrics captured, when 1000 concurent gRPC cli
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,407</td>
 <td style="width: 127.75px;">2093</td>
-<td style="width: 127.75px;">81,88,692</td>
+<td style="width: 127.75px;">8.18</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">2</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,417</td>
 <td style="width: 127.75px;">2093</td>
-<td style="width: 127.75px;">81,40,357</td>
+<td style="width: 127.75px;">8.14</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">3</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,386</td>
 <td style="width: 127.75px;">2096</td>
-<td style="width: 127.75px;">83,68,201</td>
+<td style="width: 127.75px;">8.36</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">4</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,409</td>
 <td style="width: 127.75px;">2093</td>
-<td style="width: 127.75px;">82,82,428</td>
+<td style="width: 127.75px;">8.28</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">5</td>
 <td style="width: 127.75px;">1800</td>
 <td style="width: 127.75px;">65,454</td>
 <td style="width: 127.75px;">2095</td>
-<td style="width: 127.75px;">78,15,134</td>
+<td style="width: 127.75px;">7.81</td>
 </tr>
 </tbody>
 </table>
@@ -63,7 +63,7 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 * **Test Duration:** Total test time in Seconds.
  * **Throughput (Messages Processed/Sec):** Number of messages(Upstream + Downstream) transferred per second through the gateway.
  * **Throughput (Kilo Bytes Processed/Sec):** Number of bytes(Upstream + Downstream) transferred per second through the gateway in Kilo values.
-* **Average Response Time(ns):** Average of message `round trip` time. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client.
+* **Average Response Time(ms):** Average of message `round trip` time. `round trip` - time taken for a message to travel from client -> gateway -> server -> gateway -> back to the client. Captured in Milliseconds.
 
 
 ### Memory and CPU Utilization Graph:
