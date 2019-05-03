@@ -21,37 +21,37 @@ Following are the key performance metrics captured, when 1000 concurent gRPC cli
 <tr>
 <td style="width: 127.75px;">1</td>
 <td style="width: 127.75px;">1800</td>
-<td style="width: 127.75px;">65,847</td>
-<td style="width: 127.75px;">2107</td>
-<td style="width: 127.75px;">54,13,402</td>
+<td style="width: 127.75px;">65,407</td>
+<td style="width: 127.75px;">2093</td>
+<td style="width: 127.75px;">81,88,692</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">2</td>
 <td style="width: 127.75px;">1800</td>
-<td style="width: 127.75px;">65,829</td>
-<td style="width: 127.75px;">2107</td>
-<td style="width: 127.75px;">53,34,842</td>
+<td style="width: 127.75px;">65,417</td>
+<td style="width: 127.75px;">2093</td>
+<td style="width: 127.75px;">81,40,357</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">3</td>
 <td style="width: 127.75px;">1800</td>
-<td style="width: 127.75px;">65,820</td>
-<td style="width: 127.75px;">2106</td>
-<td style="width: 127.75px;">53,53,679</td>
+<td style="width: 127.75px;">65,386</td>
+<td style="width: 127.75px;">2096</td>
+<td style="width: 127.75px;">83,68,201</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">4</td>
 <td style="width: 127.75px;">1800</td>
-<td style="width: 127.75px;">65,780</td>
-<td style="width: 127.75px;">2105</td>
-<td style="width: 127.75px;">54,47,949</td>
+<td style="width: 127.75px;">65,409</td>
+<td style="width: 127.75px;">2093</td>
+<td style="width: 127.75px;">82,82,428</td>
 </tr>
 <tr>
 <td style="width: 127.75px;">5</td>
 <td style="width: 127.75px;">1800</td>
-<td style="width: 127.75px;">65,808</td>
-<td style="width: 127.75px;">2106</td>
-<td style="width: 127.75px;">54,31,624</td>
+<td style="width: 127.75px;">65,454</td>
+<td style="width: 127.75px;">2095</td>
+<td style="width: 127.75px;">78,15,134</td>
 </tr>
 </tbody>
 </table>
@@ -69,14 +69,13 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 ### Memory and CPU Utilization Graph:
 
 <img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/Graph.png" width="1400" height="300" />
-The test starts from the 2nd Minute and ends in the 32nd Minute.The total test duration is 30 Minutes.
 
-An average of 50% of CPU is utilized. The memory utilization is around 4%. 
+An average of 80% of CPU is utilized. The Gateway utilizes around 1.7% of the memory. 
 
 ### Setup:
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/setup.png)
 
-Test set up consists of 3 programs (Test-Runner and gRPC-Echo-Server running in EC2 Instance 1 and the Gateway running in EC2 instance 2)
+Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) running on a single EC2 instance.
 * Test-Runner -> It is a go based application which simulates 1000 gRPC clients & captures required statistics.
 * Gateway -> It's a [Grpc-Bidirectional Streaming Example](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) based microgateway
 * gRPC-Echo-Server ->The light weight gRPC Echo Server which reads message object from incoming stream and writes the same on to outgoing stream.
