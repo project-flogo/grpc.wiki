@@ -74,17 +74,17 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 
 ### Response Time and Transactions per second graph:
 
-The below graph plots the Moving Average values of Response Time and Transactions per second with respect to time.
+The below graph plots the Moving Average of Response Time and Throughput(Messages per second) with respect to time.
 
-<img src="https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/docs/TimeGraph.png" width="1400" height="300" />
+<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/TimeGraph.png" width="1400" height="300" />
 
 ### CPU Utilization Graph:
 
-<img src="https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/docs/CPU.png" width="1400" height="300" />
+<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/CPU.png" width="1400" height="300" />
 
 ### Memory Utilization Graph:
 
-<img src="https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/docs/MEM.png" width="1400" height="300" />
+<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/MEM.png" width="1400" height="300" />
 
 
 ### Setup:
@@ -92,10 +92,10 @@ The below graph plots the Moving Average values of Response Time and Transaction
 
 Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) running on a single EC2 instance.
 * Test-Runner -> It is a go based application which simulates 1000 gRPC clients & captures required statistics.
-* Gateway -> It's a [Grpc-Bidirectional Streaming Example](https://github.com/project-flogo/grpc/tree/master/examples/api/grpc-to-grpc#5-testing-bulkusersbidirectional-streaming-method) based microgateway
+* Gateway -> It's a gRPC-Bidirectional proxy gateway.
 * gRPC-Echo-Server ->The light weight gRPC Echo Server which reads message object from incoming stream and writes the same on to outgoing stream.
 
-The detailed setup for the test is given at [gRPC Performance example](https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/README.md)
+The detailed setup for the test is given at [gRPC bidi example](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/README.md).
 
 During the test, Test-Runner application instantiates 500 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with microgateway (acts as proxy for gRPC-Echo-Server). And then starts sending & receiving messages simultaneously with 10ms wait time between 2 consecutive message sends. Message payload holds the origin timestamp and its size is 32 bytes. The message payload timestamp will be used by Test-Runner to calculate round trip time when it reaches back to the Client (message path: Client -> Microgateway -> Echo Server -> Gateway -> Client).
 Test-runner application captures all messages with time stamps and calculates average round trip time (also referred as response time).
