@@ -76,15 +76,15 @@ _EC2 instance specification: t3.medium(Variable ECUs, 2 vCPUs, 2.5 GHz, Intel Sk
 
 The below graph plots the Moving Average values of Response Time and Transactions per second with respect to time.
 
-<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/TimeGraph.png" width="1400" height="300" />
+<img src="https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/docs/TimeGraph.png" width="1400" height="300" />
 
 ### CPU Utilization Graph:
 
-<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/CPU.png" width="1400" height="300" />
+<img src="https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/docs/CPU.png" width="1400" height="300" />
 
 ### Memory Utilization Graph:
 
-<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/MEM.png" width="1400" height="300" />
+<img src="https://github.com/ykalidin/grpc-performance/blob/chore-add-moving-average/docs/MEM.png" width="1400" height="300" />
 
 
 ### Setup:
