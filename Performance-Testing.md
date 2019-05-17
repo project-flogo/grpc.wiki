@@ -91,7 +91,7 @@ Following charts shows various metrics plotted over a time period of 30 minutes 
 
 ### Setup:
 
-This test is based on [gPRC bidirectional proxy gateway example](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/README.md). Below diagram describes how various components are being placed & connected each other for the test:
+This test is based on [gPRC bidirectional proxy gateway example](https://github.com/project-flogo/grpc/tree/chore-grpc-performance/examples/api/bidi-proxy-gw). Below diagram describes how various components are being placed & connected with each other for the test:
 
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/setup.png)
 
@@ -101,4 +101,4 @@ The test set up consists of 3 components (Test-Runner, flogo-microgateway & gRPC
 * gRPC-Echo-Server ->  `go` based light weight gRPC echo server which reads message object from the incoming stream and writes the same on to the outgoing stream.
 
 During the test, Test-Runner application instantiates 500 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with `flogo-microgateway` (which is fronting gRPC-Echo-Server) and starts sending & receiving messages simultaneously with 10ms wait time between 2 consecutive message sends. 
-Thus each message gets created at the client, traverse through the flogo-microgateway, reaches echo-server and back to the client (path: Client -> flogo-microgateway -> gRPC-Echo-Server -> flogo-microgateway -> Client). While traversing each message carries origin timestamp as a payload (of 32 bytes), the same timestamp is used by Test-Runner to calculated the message round trip time (also referred as response time) when it reached back to the client.
+Thus each message gets created at the client, traverse through the flogo-microgateway, reaches echo-server and back to the client (path: Client -> flogo-microgateway -> gRPC-Echo-Server -> flogo-microgateway -> Client). While traversing each message carries origin timestamp as payload (of 32 bytes), the same timestamp is used by Test-Runner to calculate the message round trip time (also referred as response time) when it reaches back to the client.
