@@ -73,9 +73,12 @@ Following are the key performance metrics captured for `flogo-microgateway`, whe
 Following charts shows various metrics plotted over a time period of 30 minutes test duration for the `Test Sample# 1`. 
 
 #### Average Response Time
+
+<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/responseTime.png" width="1400" height="300" />
+
 #### Messages per Second
 
-<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/TimeGraph.png" width="1400" height="300" />
+<img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/TPS.png" width="1400" height="300" />
 
 #### CPU Utilization
 
@@ -90,7 +93,7 @@ Following charts shows various metrics plotted over a time period of 30 minutes 
 
 This test is based on [gPRC bidirectional proxy gateway example](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/README.md). Below diagram describes how various components are being placed & connected each other for the test:
 
-![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/setup.png)
+![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/setup.png)
 
 The test set up consists of 3 components (Test-Runner, flogo-microgateway & gRPC-Echo-Server) running on a single EC2 instance.
 * Test-Runner -> `go` based application which simulates 500 gRPC clients & captures statistics.
