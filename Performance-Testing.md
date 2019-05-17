@@ -70,7 +70,7 @@ Following are the key performance metrics captured for `flogo-microgateway`, whe
 * **Average Response Time (ms):** Average of message `round trip` times in Milliseconds. `round trip` is the time taken for a message to travel from a client -> gateway -> echo server -> gateway -> back to the client.
 
 ### Charts 
-Following charts shows various metrics plotted over a time period of 30 minutes test duration. 
+Following charts shows various metrics plotted over a time period of 30 minutes test duration for the `Test Sample# 1`. 
 
 #### Average Response Time
 #### Messages per Second
