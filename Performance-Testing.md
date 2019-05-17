@@ -69,30 +69,33 @@ Following are the key performance metrics captured for `flogo-microgateway`, whe
  * **Throughput (Kilo Bytes Processed/Sec):** Amount of data in Kilobytes(Upstream + Downstream) transferred through the gateway per second.
 * **Average Response Time (ms):** Average of message `round trip` times in Milliseconds. `round trip` is the time taken for a message to travel from a client -> gateway -> echo server -> gateway -> back to the client.
 
-### Response Time and Transactions per second graph:
+### Charts 
+Following charts shows various metrics plotted over a time period of 30 minutes test duration. 
 
-The below graph plots the Moving Average of Response Time and Throughput(Messages per second) with respect to time.
+#### Average Response Time
+#### Messages per Second
 
 <img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/TimeGraph.png" width="1400" height="300" />
 
-### CPU Utilization Graph:
+#### CPU Utilization
 
 <img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/CPU.png" width="1400" height="300" />
 
-### Memory Utilization Graph:
+#### Memory Utilization
 
 <img src="https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/docs/MEM.png" width="1400" height="300" />
 
 
 ### Setup:
+
+This test is based on [gPRC bidirectional proxy gateway example](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/README.md). Below diagram describes how various components are being placed & connected each other for the test:
+
 ![](https://github.com/project-flogo/grpc/blob/chore-grpc-performance-report/docs/setup.png)
 
-Test set up consists of 3 programs (Test-Runner, Gateway & gRPC-Echo-Server) running on a single EC2 instance.
-* Test-Runner -> It is a go based application which simulates 1000 gRPC clients & captures required statistics.
-* Gateway -> It's a gRPC-Bidirectional proxy gateway.
-* gRPC-Echo-Server ->The light weight gRPC Echo Server which reads message object from incoming stream and writes the same on to outgoing stream.
+The test set up consists of 3 components (Test-Runner, flogo-microgateway & gRPC-Echo-Server) running on a single EC2 instance.
+* Test-Runner -> `go` based application which simulates 500 gRPC clients & captures statistics.
+* flogo-microgateway -> gRPC-Bidirectional proxy gateway with no policies attached.
+* gRPC-Echo-Server ->  `go` based light weight gRPC echo server which reads message object from the incoming stream and writes the same on to the outgoing stream.
 
-The detailed setup for the test is given at [gRPC bidi example](https://github.com/project-flogo/grpc/blob/chore-grpc-performance/examples/api/bidi-proxy-gw/README.md).
-
-During the test, Test-Runner application instantiates 500 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with microgateway (acts as proxy for gRPC-Echo-Server). And then starts sending & receiving messages simultaneously with 10ms wait time between 2 consecutive message sends. Message payload holds the origin timestamp and its size is 32 bytes. The message payload timestamp will be used by Test-Runner to calculate round trip time when it reaches back to the Client (message path: Client -> Microgateway -> Echo Server -> Gateway -> Client).
-Test-runner application captures all messages with time stamps and calculates average round trip time (also referred as response time).
+During the test, Test-Runner application instantiates 500 gRPC clients with 20ms wait time between 2 consecutive instantiations. Each gRPC-Client establishes connection with `flogo-microgateway` (which is fronting gRPC-Echo-Server) and starts sending & receiving messages simultaneously with 10ms wait time between 2 consecutive message sends. 
+Thus each message gets created at the client, traverse through the flogo-microgateway, reaches echo-server and back to the client (path: Client -> flogo-microgateway -> gRPC-Echo-Server -> flogo-microgateway -> Client). While traversing each message carries origin timestamp as a payload (of 32 bytes), the same timestamp is used by Test-Runner to calculated the message round trip time (also referred as response time) when it reached back to the client.
